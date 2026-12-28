@@ -1,0 +1,14 @@
+{
+ "nombre": "Playitas: de Río Ceballos a Ascochinga",
+ "caja": [-31.21, -64.43, -30.92, -64.22],
+ "fotos": [
+  {"wms": "https://gn-idecor.mapascordoba.gob.ar/geoserver/wms", "capa": "Mosaico_Cba_GranCordoba_F1C1_2022,Mosaico_Cba_GranCordoba_F2C1_2022", "caja": [-31.20, -64.359, -30.9875, -64.241], "fecha": "2022", "credito": "CONAE / IDECOR", "brillo": 1.4},
+  {"wms": "https://gn-idecor.mapascordoba.gob.ar/geoserver/wms", "capa": "vuelos_conae_ign_2023", "caja": [-30.98, -64.384, -30.93, -64.22], "fecha": "2023", "credito": "CONAE / IDECOR", "brillo": 1.4}
+ ],
+ "idecor": true,
+ "reserva_defensa": "Según Radio Jesús María (diciembre de 2025) se entra con registro y se paga; publicaciones anteriores decían que no se podía. No hay dato confirmado de 2026: averiguá antes de ir.",
+ "eleccion": "Los puntos azules figuran con nombre en OpenStreetMap. Los naranjas los eligió Claude, una inteligencia artificial, mirando fotos satelitales de los ríos: el nombre y la descripción son suyos, y ninguna persona los comprobó en el lugar.",
+ "gente": "En esta zona pasa en el 44 % de los lugares conocidos y en el 12 % de tramos de río tomados al azar.",
+ "sin_ubicar": ["Las Cañitas (La Granja)", "El Cajón (Agua de Oro)", "Balneario del río Carapé (Ascochinga)", "Parque Juan Irós (Salsipuedes)"],
+ "sin_mirar": "Los arroyos chicos sin nombre, la sierra al oeste de los pueblos, donde no hay foto, y los tramos a más de 250 m de una calle o sendero."
+}

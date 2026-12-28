@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+# se vuelven a armar con candidatos.py y elegir_con_claude.py
+zonas/*/candidatos.*
+zonas/*/vistos.json
+zonas/*/propuestas.json
