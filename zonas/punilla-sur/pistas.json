@@ -34,7 +34,7 @@
  {"lat": -31.354079, "lon": -64.585482, "puntaje": 3, "camping": 1, "gente": 4},
  {"lat": -31.356075, "lon": -64.571114, "puntaje": 2, "camping": 1, "nombre": ["Vado Transitable"]},
  {"lat": -31.381734, "lon": -64.612039, "puntaje": 0},
- {"lat": -31.39078, "lon": -64.543996, "puntaje": 1, "camping": 1},
+ {"lat": -31.39078, "lon": -64.543996, "puntaje": 0},
  {"lat": -31.39304, "lon": -64.632978, "puntaje": 3, "gente": 2, "commons": 1, "nombre": ["Sendero a Cascada de Los Chorrillos"]},
  {"lat": -31.393349, "lon": -64.521465, "puntaje": 0},
  {"lat": -31.394942, "lon": -64.530687, "puntaje": 0},

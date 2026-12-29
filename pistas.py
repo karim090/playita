@@ -130,5 +130,8 @@ if __name__ == "__main__":
     z = zona(); D = Detective([z], z["kx"]); L = leer(z["dir"]+"/lugares.json"); S = []
     for p in L:
         propios = {(m[1], int(m[2])) for _, u in p["fuentes"] for m in [re.search(r"openstreetmap\.org/(node|way|relation)/(\d+)", u)] if m}
-        x = D.pistas((p["lon"]*z["kx"], p["lat"]*KY), p["nombre"], propios); S.append(dict(lat=p["lat"], lon=p["lon"], puntaje=puntaje(x), **{k: x["nombres"] if k == "nombre" else x[k] for k in PISTAS if x[k]}))
+        x = D.pistas((p["lon"]*z["kx"], p["lat"]*KY), p["nombre"], propios)
+        for k, propia in (("camping", "camping"), ("asador", "picnic")):  # un camping no es pista de sí mismo
+            if propia in p["nombre"].lower(): x[k] = 0
+        S.append(dict(lat=p["lat"], lon=p["lon"], puntaje=puntaje(x), **{k: x["nombres"] if k == "nombre" else x[k] for k in PISTAS if x[k]}))
     guardar(z["dir"]+"/pistas.json", S); print(z["id"], len(S), "lugares; por cantidad de pistas:", dict(sorted(collections.Counter(x["puntaje"] for x in S).items())))

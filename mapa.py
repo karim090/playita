@@ -2,6 +2,8 @@
 from comun import *
 from pistas import Segmentos
 INCLUIDAS = (("Sierras Chicas", ("sierras-chicas",)), ("Punilla", ("punilla-norte", "punilla-sur")), ("Paravachasca", ("paravachasca",)))
+# lo que dio prueba.py con las zonas incluidas; en el mapa de otra zona no se muestra
+PRUEBA = """<p><b>Prueba a ciegas:</b> escondimos 50 playas conocidas entre 1.196 tramos de río al azar. Con dos puntos o más, las pistas encontraron 29 de las 50 (58 %), pero también marcaron 89 tramos al azar (7 %). Se escapan 4 de cada 10 playas.</p><p>Quedaron afuera la época del año de las fotos, los baños públicos y las horas de sol: no distinguían una playa de un tramo cualquiera, o casi no había datos.</p>"""
 raiz = os.path.dirname(os.path.abspath(__file__)); una = [a for a in sys.argv[1:] if not a.startswith("-")]
 def largo(x): return f"{round(x, -1) or 10:.0f} m" if x < 950 else f"{x/1000:.1f} km".replace(".", ",")
 def sup(m2): return f"{m2/1e4:,.0f} ha".replace(",", ".") if m2 >= 1e4 else f"{m2:,.0f} m²".replace(",", ".")
@@ -73,7 +75,7 @@ for i, (nombre, ids) in enumerate([("", una)] if una else INCLUIDAS):
     c = [z["caja"] for z in zs]
     t = {k: "".join(dict.fromkeys(z[k]+" " for z in zs if k in z)).strip() for k in ("gente", "eleccion", "sin_mirar") if any(k in z for z in zs)}
     partes.append(dict(t, nombre=nombre or zs[0]["nombre"], caja=[min(x[0] for x in c), min(x[1] for x in c), max(x[2] for x in c), max(x[3] for x in c)], sin_ubicar=[x for z in zs for x in z.get("sin_ubicar", [])], fondo=zs[0].get("fondo"), idecor=any(z.get("idecor") for z in zs)))
-Z = dict(nombre=partes[0]["nombre"] if una else "Playitas de las sierras de Córdoba", fotos=fotos, zonas=partes, fondo=partes[0].get("fondo"), idecor=any(z["idecor"] for z in partes))
+Z = dict(nombre=partes[0]["nombre"] if una else "Playitas de las sierras de Córdoba", fotos=fotos, zonas=partes, fondo=partes[0].get("fondo"), idecor=any(z["idecor"] for z in partes), prueba="" if una else PRUEBA)
 def texto(f):
     with open(os.path.join(raiz, f), encoding="utf-8") as a: return a.read()
 js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

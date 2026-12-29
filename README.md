@@ -62,6 +62,7 @@ Con dos puntos o más, las pistas **encontraron 29 de las 50 playas escondidas (
 - Se escapan 4 de cada 10 playas conocidas.
 - De cada 4 lugares marcados, 1 era una playa conocida. De los otros 3 no sabemos: puede haber una playa que nadie cargó, o nada.
 - Sin la pista de los nombres encuentra 26 de 50. Sólo con las fotos de gente, 16 de 50.
+- Las más flojas son bar y proveeduría: en la mitad de prueba aparecen casi 4 y algo más de 3 veces más junto a las playas, pero con tan pocos casos que podría ser casualidad. Se dejaron porque la regla ya estaba fija.
 - Quien cargó un balneario en OpenStreetMap pudo cargar también el camping y el estacionamiento de al lado, así que esas pistas pueden parecer mejores de lo que son. Las fotos de gente no tienen ese problema.
 
 ### Lo que no sirvió
