@@ -4,3 +4,5 @@ __pycache__/
 zonas/*/candidatos.*
 zonas/*/vistos.json
 zonas/*/propuestas.json
+# lo que bajan pistas.py y las pruebas: trae datos de personas de iNaturalist, no va al repo
+datos/
