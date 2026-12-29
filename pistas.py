@@ -1,4 +1,4 @@
-"""Paso 6. Busca las pistas que delatan a cada lugar: qué hay alrededor en OpenStreetMap, quién pasó según iNaturalist y Wikimedia Commons, y qué nombres tiene cerca.
+"""Paso 5. Busca las pistas que delatan a cada lugar: qué hay alrededor en OpenStreetMap, quién pasó según iNaturalist y Wikimedia Commons, y qué nombres tiene cerca.
 Escribe pistas.json, que sólo guarda cantidades y nombres del mapa. Lo que baja queda en datos/, fuera del repo."""
 import datetime, re
 from comun import *

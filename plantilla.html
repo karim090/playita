@@ -21,13 +21,15 @@ html,body{height:100%;margin:0;font:15px/1.45 system-ui,sans-serif;color:#1c2321
 .panel>details{margin:0;border:0;padding:0}.panel>details>summary{font-size:17px;line-height:1.2}
 .panel>details[open]>summary{margin-bottom:8px}
 @media(max-width:700px){.leaflet-top.leaflet-right{top:auto;bottom:24px;right:auto;left:0}.panel{max-width:calc(100vw - 50px);box-sizing:border-box}}
+.zonas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.zonas[hidden]{display:none}.zonas button{font:inherit;font-size:13px;padding:7px 8px;border:1px solid #0b5394;border-radius:6px;background:#fff;color:#0b5394;cursor:pointer}
+.pistas{background:#eef4f1;border-radius:6px;padding:8px 10px;margin:0 0 8px}.pistas ul{margin:4px 0 0;padding-left:18px}.pistas b{display:block}
 .ojo{background:#fff1d6;border-left:4px solid #c62828;padding:6px 8px}
 </style></head><body><div id="map"></div>
 <script>/*LEAFLET*/</script>
 <script>
 const ZONA=/*ZONA*/{}, LUGARES=/*LUGARES*/[], RIOS=/*RIOS*/[];
 const n=g=>LUGARES.filter(p=>p.g==g).length, gente=LUGARES.filter(p=>p.v).length, ancha=innerWidth>700;
-const G={c:["#0b5394","Conocidos, con nombre"],a:["#f28e00","Vistos en la foto, para probar"],b:["#7a3b8f","Vistos en la foto, con casas o predio cerca"]};
+const G={c:["#0b5394","Conocidos, con nombre"],a:["#f28e00","Sospechas: vistos en la foto, para probar"],b:["#7a3b8f","Sospechas con casas o predio cerca"]};
 const OSM='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 const e=s=>{const d=document.createElement("div");d.textContent=s;return d.innerHTML};
 const map=L.map("map",{zoomControl:false});
@@ -36,39 +38,53 @@ const F=ZONA.fondo||{url:"https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0
 L.tileLayer(F.url,{tms:!!F.tms,maxZoom:19,maxNativeZoom:F.maxNativeZoom||18,attribution:F.credito+" | "+OSM}).addTo(map);
 const creditos=[...new Set(ZONA.fotos.map(f=>e(f.credito)))].join(", ");
 let conFotos=false;
-const satelital=L.control.layers(null,{"Foto satelital (acercate para verla)":L.layerGroup(ZONA.fotos.map(f=>L.tileLayer.wms(f.wms,{layers:f.capa,format:"image/png",transparent:true,maxZoom:19,minZoom:14,attribution:"Foto: "+e(f.credito)})))},{collapsed:false,position:"topright"});
+const satelital=L.control.layers(null,{"Foto satelital (acercate para verla)":L.layerGroup(ZONA.fotos.map(f=>L.tileLayer.wms(f.wms,{layers:f.capa,format:"image/png",transparent:true,maxZoom:19,minZoom:14,bounds:[[f.caja[0],f.caja[1]],[f.caja[2],f.caja[3]]],attribution:"Foto: "+e(f.credito)})))},{collapsed:false,position:"topright"});
 function verFotos(si){ // apagadas al abrir: hasta que alguien las activa no se le pide ninguna al servicio
   conFotos=si;document.querySelector("[data-f]").checked=si;
   if(si)satelital.addTo(map);else{satelital.remove();map.eachLayer(l=>{if(l instanceof L.TileLayer.WMS)l.remove()})}
   map.eachLayer(l=>{if(l instanceof L.Popup)l.update()});
 }
-L.polyline(RIOS,{color:"#2b8cbe",weight:2,opacity:.75,interactive:false}).addTo(map);
+// cada río viene como un punto y las diferencias con el anterior, en cienmilésimos de grado
+L.polyline(RIOS.map(r=>{let a=0,o=0,q=[];for(let i=0;i<r.length;i+=2)q.push([(a+=r[i])/1e5,(o+=r[i+1])/1e5]);return q}),{color:"#2b8cbe",weight:2,opacity:.75,interactive:false,renderer:L.canvas()}).addTo(map);
 const capas={};for(const g in G)capas[g]=L.featureGroup().addTo(map);
-const solos=[];
+const solos=[], puntos=[], tam=v=>(map.getZoom()<11?5:map.getZoom()<13?7:8)+(v?(map.getZoom()<11?1:3):0);
+const SOSPECHA=["Ninguna pista en internet: sólo lo que se ve en la foto","Sospecha floja","Sospecha","Sospecha fuerte"];
+const pistas=p=>p.p?`<div class="pistas"><b>${p.g=="c"?(p.p.length?"Pistas que lo delatan":"Figura en el mapa, pero sin otras pistas"):SOSPECHA[Math.min(p.q,3)]}</b>${p.p.length?`<ul>${p.p.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:""}${p.g=="c"?"":'<span class="fu">Nadie confirmó que acá haya una playa.</span>'}</div>`:"";
 for(const p of LUGARES){
   const f=ZONA.fotos[p.k], u=`https://www.google.com/maps/search/?api=1&query=${p.la},${p.lo}`;
   // el setTimeout espera a que termine el clic: si el botón desaparece antes, Leaflet cierra el globo
   const foto=()=>f&&!conFotos?`<button class="ver" onclick="setTimeout(verFotos,0,true)">Ver fotos satelitales (${e(f.credito)})</button>`:f?`<div class="foto"><img alt="Foto satelital del lugar" src="${e(p.i)}" style="filter:brightness(${+f.brillo||1})" onerror="const n=+this.dataset.n||0;this.dataset.n=n+1;if(n<3)this.src+='&intento='+n;else this.parentNode.outerHTML='<p class=fu>La foto no cargó.</p>'"></div><p class="fu">Foto: ${e(f.credito)}, ${e(f.fecha)}. El círculo mide 24 m.</p>`:'<p class="fu">Sin foto satelital en este punto.</p>';
-  const k=L.circleMarker([p.la,p.lo],{radius:p.v?11:8,color:p.v?"#111":"#fff",weight:p.v?3:2,fillColor:G[p.g][0],fillOpacity:1}).bindTooltip(e(p.n)).bindPopup(()=>
-   `<h2>${e(p.n)}</h2>${foto()}<p>${e(p.t)}</p>${p.d?`<p>${e(p.d)}</p>`:""}${p.x.map(x=>`<p${x.startsWith("OJO")?" class=ojo":""}>${e(x)}</p>`).join("")}<a class="ir" href="${u}" target="_blank" rel="noopener">Abrir en Google Maps</a>${p.f.length?`<p class="fu" style="margin-top:8px">Fuentes: ${p.f.map(f=>`<a href="${e(f[1])}" target="_blank" rel="noopener">${e(f[0])}</a>`).join(", ")}</p>`:""}`,{maxWidth:280,minWidth:240,autoPanPaddingTopLeft:ancha?[10,10]:[10,85],maxHeight:innerHeight-(ancha?60:130)}).addTo(capas[p.g]);if(!p.v)solos.push([k,p.g]);
+  const k=L.circleMarker([p.la,p.lo],{radius:8,color:p.v?"#111":"#fff",weight:p.v?3:2,fillColor:G[p.g][0],fillOpacity:1}).bindTooltip(e(p.n)).bindPopup(()=>
+   `<h2>${e(p.n)}</h2>${foto()}<p>${e(p.t)}</p>${pistas(p)}${p.s?`<p>${e(p.s)}</p>`:""}${p.d?`<p>${e(p.d)}</p>`:""}${p.x.map(x=>`<p${x.startsWith("OJO")?" class=ojo":""}>${e(x)}</p>`).join("")}<a class="ir" href="${u}" target="_blank" rel="noopener">Abrir en Google Maps</a>${p.f.length?`<p class="fu" style="margin-top:8px">Fuentes: ${p.f.map(f=>`<a href="${e(f[1])}" target="_blank" rel="noopener">${e(f[0])}</a>`).join(", ")}</p>`:""}`,{maxWidth:280,minWidth:240,autoPanPaddingTopLeft:ancha?[10,10]:[10,85],maxHeight:innerHeight-(ancha?60:130)}).addTo(capas[p.g]);puntos.push([k,p.v]);if(!p.v)solos.push([k,p.g]);
 }
-const caja=(t,h)=>h?`<details><summary>${t}</summary>${h}</details>`:"", parr=t=>t?`<p>${e(t)}</p>`:"", fechas=[...new Set(ZONA.fotos.map(f=>f.fecha))].join(" y ");
+const caja=(t,h)=>h?`<details><summary>${t}</summary>${h}</details>`:"", parr=t=>t?`<p>${e(t)}</p>`:"", fechas=[...new Set(ZONA.fotos.map(f=>f.fecha))].sort().join(", ").replace(/, ([^,]*)$/," y $1");
+const ZS=ZONA.zonas, porZona=k=>ZS.map(z=>z[k]?.length?(ZS.length>1?`<p><b>${e(z.nombre)}</b></p>`:"")+(Array.isArray(z[k])?`<ul>${z[k].map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:parr(z[k])):"").join(""), cuantos=i=>LUGARES.filter(p=>p.z==i).length;
 const panel=L.control({position:"topleft"});
 panel.onAdd=()=>{const d=L.DomUtil.create("div","panel");
  d.innerHTML=`<details ${ancha?"open":""}><summary>${e(ZONA.nombre)}</summary>`+Object.entries(G).filter(([k])=>n(k)).map(([k,[c,t]])=>`<label><input type="checkbox" data-g="${k}" checked><span class="dot" style="background:${c}"></span>${t} (${n(k)})</label>`).join("")+
  (gente?`<label><input type="checkbox" data-v="1"><span class="dot" style="background:#fff;border-color:#111;box-shadow:none"></span>Dejar solo donde pasó más gente (borde negro, ${gente})</label>`:"")+
  (ZONA.fotos.length?`<label><input type="checkbox" data-f="1">Fotos satelitales (${creditos})</label>`:"")+
  caja("Antes de ir",`<p>Nadie verificó en el lugar si se puede pasar, ni la profundidad o la calidad del agua. ${fechas?`Las fotos son de ${e(fechas)}, y el río cambia. `:""}Si llovió en la sierra no hay que meterse: la creciente llega de golpe.</p><p>Que un lugar esté en el mapa no quiere decir que se pueda entrar. Si hay alambrado, tranquera o cartel, no pases.</p>`)+
- caja("Cómo se eligieron los lugares",parr(ZONA.eleccion))+
- caja("De dónde salen los datos",`<p><b>Ríos, caminos y lugares con nombre:</b> ${OSM}, licencia ODbL.</p>${ZONA.fotos.length?`<p><b>Fotos:</b> ${creditos}. Vienen apagadas: al activarlas, tu navegador se las pide a su servicio.</p>`:""}<p><b>Gente:</b> cantidad de personas con fotos en <a href="https://www.inaturalist.org">iNaturalist</a> y de recorridos públicos de OpenStreetMap. El borde negro marca 3 o más personas en iNaturalist.</p>${parr(ZONA.gente)}${ZONA.idecor?'<p><b>Parcelas y reservas:</b> <a href="https://www.mapascordoba.gob.ar">IDECOR</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Que un punto caiga en una parcela no quiere decir que esté cerrado, ni que se pueda entrar.</p>':""}`)+
- caja("Nombrados, pero sin ubicar",(ZONA.sin_ubicar||[]).length?`<ul>${ZONA.sin_ubicar.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`:"")+
- caja("Qué quedó sin mirar",parr(ZONA.sin_mirar))+`</details>`;
+ caja("Cómo se eligieron los lugares",[...new Set(ZS.map(z=>z.eleccion))].map(parr).join(""))+
+ caja("Qué son las pistas",LUGARES.some(p=>p.p)?`<p>Buscamos rastros alrededor de cada lugar: un camping, un asador, un estacionamiento, una proveeduría, un bar, un sendero que termina en el río, fotos en iNaturalist o en Wikimedia Commons, y nombres como «vado» u «olla». Cada uno suma un punto, y tres personas o más en iNaturalist suman dos.</p><p>En los naranjas, un punto es una sospecha floja, dos una sospecha y tres o más una sospecha fuerte. <b>Ninguna es una playa confirmada.</b></p><p><b>Prueba a ciegas:</b> escondimos 50 playas conocidas entre 1.196 tramos de río al azar. Con dos puntos o más, las pistas encontraron 29 de las 50 (58 %), pero también marcaron 89 tramos al azar (7 %). Se escapan 4 de cada 10 playas.</p><p>Quedaron afuera la época del año de las fotos, los baños públicos y las horas de sol: no distinguían una playa de un tramo cualquiera, o casi no había datos.</p>`:"")+
+ caja("De dónde salen los datos",`<p><b>Ríos, caminos y lugares con nombre:</b> ${OSM}, licencia ODbL.</p>${ZONA.fotos.length?`<p><b>Fotos:</b> ${creditos}. Vienen apagadas: al activarlas, tu navegador se las pide a su servicio.</p>`:""}<p><b>Gente:</b> cantidad de personas con fotos en <a href="https://www.inaturalist.org">iNaturalist</a> y de recorridos públicos de OpenStreetMap. El borde negro marca 3 o más personas en iNaturalist.</p>${porZona("gente")}${ZONA.idecor?'<p><b>Parcelas y reservas:</b> <a href="https://www.mapascordoba.gob.ar">IDECOR</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Que un punto caiga en una parcela no quiere decir que esté cerrado, ni que se pueda entrar. En Punilla y Paravachasca casi todas las reservas salen de OpenStreetMap.</p>':""}${LUGARES.some(p=>p.p)?'<p><b>Pistas:</b> OpenStreetMap; cantidad de personas y de fotos en iNaturalist (sólo fotos con licencia Creative Commons) y en <a href="https://commons.wikimedia.org">Wikimedia Commons</a>.</p>':""}${LUGARES.some(p=>p.s)?'<p><b>Hora de sol:</b> calculada con el modelo de alturas de 5 m del Instituto Geográfico Nacional, a través de IDECOR.</p>':""}`)+
+ caja("Nombrados, pero sin ubicar",porZona("sin_ubicar"))+
+ caja("Qué quedó sin mirar",porZona("sin_mirar"))+`</details>`+
+ (ZS.length>1?`<div class="zonas">${ZS.map((z,i)=>`<button data-z="${i}">${e(z.nombre)} (${cuantos(i)})</button>`).join("")}</div>`:"");
  L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);
+ d.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>ver(b.dataset.z));
  if(gente)d.querySelector("[data-v]").onchange=ev=>solos.forEach(([k,g])=>ev.target.checked?capas[g].removeLayer(k):capas[g].addLayer(k));
  if(ZONA.fotos.length)d.querySelector("[data-f]").onchange=ev=>verFotos(ev.target.checked);
  d.querySelectorAll("[data-g]").forEach(i=>i.onchange=()=>i.checked?capas[i.dataset.g].addTo(map):capas[i.dataset.g].remove());return d};
 panel.addTo(map);
-if(!ancha)map.on("popupopen",()=>{document.querySelector(".panel>details").open=false});
-const [s,w,no,es]=ZONA.caja;
-map.fitBounds(LUGARES.length?L.latLngBounds(LUGARES.map(p=>[p.la,p.lo])):[[s,w],[no,es]],{maxZoom:15,...(ancha?{paddingTopLeft:[300,20],paddingBottomRight:[20,20]}:{paddingTopLeft:[20,60],paddingBottomRight:[20,70]})});
+if(!ancha){ // en el celular, los botones de zona taparían el globo
+  const botones=si=>{const b=document.querySelector(".zonas");if(b)b.hidden=!si};
+  map.on("popupopen",()=>{document.querySelector(".panel>details").open=false;botones(false)}).on("popupclose",()=>botones(true));
+}
+function ver(i){ // una zona, o todas
+  const P=LUGARES.filter(p=>i==null||p.z==i).map(p=>[p.la,p.lo]), c=ZS[i||0].caja;
+  map.fitBounds(P.length?L.latLngBounds(P):[[c[0],c[1]],[c[2],c[3]]],{maxZoom:15,...(ancha?{paddingTopLeft:[300,20],paddingBottomRight:[20,20]}:{paddingTopLeft:[20,ZS.length>1?125:60],paddingBottomRight:[20,40]})});
+}
+ver();
+const agranda=()=>puntos.forEach(([k,v])=>k.setRadius(tam(v)));map.on("zoomend",agranda);agranda();
 </script></body></html>

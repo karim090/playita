@@ -1,0 +1,13 @@
+{
+ "nombre": "Punilla: de Cosquín a Cuesta Blanca",
+ "caja": [-31.56, -64.64, -31.17, -64.43],
+ "fotos": [
+  {"wms": "https://gn-idecor.mapascordoba.gob.ar/geoserver/wms", "capa": "Mosaico_Cba_Cosquin_2022", "caja": [-31.2606, -64.4916, -31.199, -64.4294], "fecha": "2022", "credito": "CONAE / IDECOR", "brillo": 1.4},
+  {"wms": "https://gn-idecor.mapascordoba.gob.ar/geoserver/wms", "capa": "Mosaico_Cba_VillaCarlosPaz_2022", "caja": [-31.5179, -64.603, -31.3679, -64.4455], "fecha": "2022", "credito": "CONAE / IDECOR", "brillo": 1.4},
+  {"wms": "https://gn-idecor.mapascordoba.gob.ar/geoserver/wms", "capa": "vuelos_conae_ign", "caja": [-31.38, -64.53, -31.17, -64.43], "fecha": "2022", "credito": "CONAE / IDECOR", "brillo": 1.4}
+ ],
+ "idecor": true,
+ "eleccion": "En Punilla y Paravachasca los azules incluyen también algunas playas que figuran en OpenStreetMap sin nombre. No están los lugares de la orilla de los lagos ni las cascadas sin nombre.",
+ "sin_ubicar": ["La Hoya, El Canal, Playas de Oro y Sol y Río (Villa Carlos Paz)", "Villalba (Cosquín)", "El Playón, La Cascada, Los Cajones y Playa de las Sierras (Mayu Sumaj)", "Tres Cascadas y Laguna Negra (Cuesta Blanca)", "El Remanso (Tanti)", "Cascada Cinco Chorros", "Complejo Tala Huasi: es privado y en OpenStreetMap sólo figura un camping"],
+ "sin_mirar": "Tampoco hay foto en Tanti ni en la parte alta de Cuesta Blanca: ahí sólo están los lugares de OpenStreetMap."
+}

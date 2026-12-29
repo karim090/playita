@@ -1,4 +1,4 @@
-"""Paso 7 (opcional, sólo Córdoba). Calcula a qué hora le da el sol a cada lugar el 15 de enero, con el modelo de elevación de 5 m del IGN que publica IDECOR.
+"""Paso 6 (opcional, sólo Córdoba). Calcula a qué hora le da el sol a cada lugar el 15 de enero, con el modelo de elevación de 5 m del IGN que publica IDECOR.
 Mira el relieve, no los árboles. Repite la cuenta 15 m al norte, sur, este y oeste: si el resultado cambia más de TOPE minutos, el modelo no alcanza y no da la hora.
 Escribe sol.json. Sólo consulta los lugares nuevos o movidos; con --todo vuelve a calcular todos."""
 import datetime, struct

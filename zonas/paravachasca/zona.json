@@ -1,0 +1,13 @@
+{
+ "nombre": "Paravachasca",
+ "caja": [-31.86, -64.66, -31.56, -64.34],
+ "fotos": [
+  {"wms": "https://gn-idecor.mapascordoba.gob.ar/geoserver/wms", "capa": "Cordoba_AltaGracia_2023", "caja": [-31.7755, -64.4888, -31.6035, -64.3439], "fecha": "2023", "credito": "CONAE / IDECOR", "brillo": 1.4},
+  {"wms": "https://gn-idecor.mapascordoba.gob.ar/geoserver/wms", "capa": "Cordoba_FaldaDelCarmen_2023", "caja": [-31.6096, -64.4965, -31.5042, -64.4093], "fecha": "2023", "credito": "CONAE / IDECOR", "brillo": 1.4},
+  {"wms": "https://gn-idecor.mapascordoba.gob.ar/geoserver/wms", "capa": "Cordoba_Despenaderos_2023", "caja": [-31.8469, -64.4437, -31.78, -64.255], "fecha": "2023", "credito": "CONAE / IDECOR", "brillo": 1.4}
+ ],
+ "idecor": true,
+ "eleccion": "En Punilla y Paravachasca los azules incluyen también algunas playas que figuran en OpenStreetMap sin nombre. No están los lugares de la orilla de los lagos ni las cascadas sin nombre.",
+ "sin_ubicar": ["La Paisanita: en OpenStreetMap están el pueblo y la comuna, pero no el balneario", "Los Patos (Los Aromos)", "Balneario La Bolsa", "Cueva de los Helechos (La Serranita)"],
+ "sin_mirar": "Los arroyos sin nombre, los tramos a más de 250 m de una calle o sendero, y San Clemente, Potrero de Garay y el lago Los Molinos, donde no hay foto."
+}

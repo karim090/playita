@@ -1,0 +1,14 @@
+{
+ "nombre": "Punilla: de Capilla del Monte a Valle Hermoso",
+ "caja": [-31.17, -64.62, -30.8, -64.43],
+ "fotos": [
+  {"wms": "https://gn-idecor.mapascordoba.gob.ar/geoserver/wms", "capa": "Cordoba_CapillaDelMonte_2023", "caja": [-30.9408, -64.5636, -30.8298, -64.4815], "fecha": "2023", "credito": "CONAE / IDECOR", "brillo": 1.4},
+  {"wms": "https://gn-idecor.mapascordoba.gob.ar/geoserver/wms", "capa": "Cordoba_LaCumbre_2023", "caja": [-31.002, -64.5484, -30.9398, -64.4495], "fecha": "2023", "credito": "CONAE / IDECOR", "brillo": 1.4},
+  {"wms": "https://gn-idecor.mapascordoba.gob.ar/geoserver/wms", "capa": "Mosaico_Cba_LaFalda_2022", "caja": [-31.112, -64.5176, -31.0804, -64.4474], "fecha": "2022", "credito": "CONAE / IDECOR", "brillo": 1.4},
+  {"wms": "https://gn-idecor.mapascordoba.gob.ar/geoserver/wms", "capa": "vuelos_conae_ign", "caja": [-31.17, -64.53, -30.99, -64.43], "fecha": "2022", "credito": "CONAE / IDECOR", "brillo": 1.4}
+ ],
+ "idecor": true,
+ "eleccion": "En Punilla y Paravachasca los azules incluyen también algunas playas que figuran en OpenStreetMap sin nombre. No están los lugares de la orilla de los lagos ni las cascadas sin nombre.",
+ "sin_ubicar": ["Los Paredones (Capilla del Monte): en OpenStreetMap sólo figura como zona de escalada; una guía dice que es privado"],
+ "sin_mirar": "Los arroyos sin nombre, los tramos a más de 250 m de una calle o sendero y la sierra al oeste de los pueblos, donde no hay foto."
+}
